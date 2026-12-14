@@ -140,12 +140,12 @@ fandom-match/
 
 ## 6. Roadmap por fases
 
-### Fase 1 — Base y datos
+### Fase 1 — Base y datos (Completada ✅)
 - [x] Revisar repositorio y crear `PLAN.md`.
-- [ ] Inicializar proyecto Flutter (`android`, `ios`, `web`) con dependencias base (`flutter_riverpod`, `go_router`, `supabase_flutter`).
-- [ ] Configurar estructura de carpetas por features, tema visual base y esqueleto de `go_router`.
-- [ ] Crear migración SQL inicial en `supabase/migrations/0001_initial_schema.sql` (`profiles`, `fandoms`, `fandom_attributes`, `user_fandoms`, `swipes`, `matches`, `messages`, trigger de match y políticas RLS).
-- [ ] Crear `supabase/seed.sql` con el catálogo curado de 8 fandoms y sus atributos/opciones.
+- [x] Inicializar proyecto Flutter (`android`, `ios`, `web`) con dependencias base (`flutter_riverpod`, `go_router`, `supabase_flutter`).
+- [x] Configurar estructura de carpetas por features, tema visual base y esqueleto de `go_router`.
+- [x] Crear migración SQL inicial en `supabase/migrations/0001_initial_schema.sql` (`profiles`, `fandoms`, `fandom_attributes`, `user_fandoms`, `swipes`, `matches`, `messages`, trigger de match y políticas RLS).
+- [x] Crear `supabase/seed.sql` con el catálogo curado de 8 fandoms y sus atributos/opciones.
 - **Criterio de cierre:** proyecto compila sin errores, `dart analyze` limpio y SQL listo para ejecutar en Supabase.
 
 ### Fase 2 — Auth y Ficha de Personaje

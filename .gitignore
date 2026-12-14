@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------------------
+# Fandom Match — reglas globales del repositorio
+# (el proyecto Flutter en app/ tiene su propio .gitignore generado por Flutter)
+# ---------------------------------------------------------------------------
+
+# Variables de entorno y secretos (solo se versiona la plantilla)
+.env
+.env.*
+!.env.example
+
+# Supabase CLI: estado local / temporal
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs / editores
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# Logs
+*.log
