@@ -19,6 +19,8 @@ class FandomSummary {
   final String name;
   final String emoji;
   final int accentColorValue;
+
+  /// `key -> etiqueta legible` (ej. `{'house': 'Gryffindor'}`).
   final Map<String, String> attributes;
 
   /// Etiqueta compacta para renderizar como badge (ej. `Harry Potter · Gryffindor`).
@@ -41,6 +43,9 @@ class CharacterProfileSummary {
     required this.bio,
     required this.intentMode,
     required this.fandoms,
+    this.avatarUrl,
+    this.onboardingCompleted = true,
+    this.isDemo = false,
   });
 
   final String id;
@@ -50,4 +55,36 @@ class CharacterProfileSummary {
   final String bio;
   final IntentMode intentMode;
   final List<FandomSummary> fandoms;
+
+  /// URL pública (Supabase Storage) o data URI local del avatar.
+  final String? avatarUrl;
+  final bool onboardingCompleted;
+  final bool isDemo;
+
+  CharacterProfileSummary copyWith({
+    String? id,
+    String? displayName,
+    int? age,
+    String? city,
+    String? bio,
+    IntentMode? intentMode,
+    List<FandomSummary>? fandoms,
+    String? avatarUrl,
+    bool clearAvatar = false,
+    bool? onboardingCompleted,
+    bool? isDemo,
+  }) {
+    return CharacterProfileSummary(
+      id: id ?? this.id,
+      displayName: displayName ?? this.displayName,
+      age: age ?? this.age,
+      city: city ?? this.city,
+      bio: bio ?? this.bio,
+      intentMode: intentMode ?? this.intentMode,
+      fandoms: fandoms ?? this.fandoms,
+      avatarUrl: clearAvatar ? null : (avatarUrl ?? this.avatarUrl),
+      onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
+      isDemo: isDemo ?? this.isDemo,
+    );
+  }
 }

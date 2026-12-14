@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/fandom_badge.dart';
 import '../../../core/widgets/supabase_status_banner.dart';
@@ -47,21 +45,7 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
         : candidates[_currentIndex % candidates.length];
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Fandom Match'),
-        actions: [
-          IconButton(
-            tooltip: 'Onboarding',
-            onPressed: () => context.push(AppRoutes.onboarding),
-            icon: const Icon(Icons.auto_fix_high_rounded),
-          ),
-          IconButton(
-            tooltip: 'Acceso',
-            onPressed: () => context.push(AppRoutes.login),
-            icon: const Icon(Icons.login_rounded),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text('Fandom Match')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

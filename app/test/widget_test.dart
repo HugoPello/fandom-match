@@ -2,16 +2,50 @@ import 'package:fandom_match/app.dart';
 import 'package:fandom_match/core/theme/app_colors.dart';
 import 'package:fandom_match/core/theme/app_theme.dart';
 import 'package:fandom_match/core/widgets/fandom_badge.dart';
+import 'package:fandom_match/features/auth/data/auth_repository.dart';
 import 'package:fandom_match/features/discovery/data/discovery_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+ProviderScope _buildAuthenticatedApp({
+  List<dynamic> extraOverrides = const [],
+}) {
+  return ProviderScope(
+    overrides: [
+      authRepositoryProvider.overrideWith((ref) {
+        final repo = LocalMemoryAuthRepository(
+          initialUser: LocalMemoryAuthRepository.demoUser,
+        );
+        ref.onDispose(repo.dispose);
+        return repo;
+      }),
+      ...extraOverrides.cast(),
+    ],
+    child: const FandomMatchApp(),
+  );
+}
+
 void main() {
   testWidgets(
-    'FandomMatchApp arranca sin credenciales de Supabase y muestra la navegación inferior',
+    'FandomMatchApp arranca en Login sin sesión y permite entrar en modo vista previa local',
     (tester) async {
       await tester.pumpWidget(const ProviderScope(child: FandomMatchApp()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Encuentra tu party ideal'), findsOneWidget);
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+      expect(find.text('Explorar vista previa local'), findsOneWidget);
+      expect(
+        find.textContaining('Modo local sin --dart-define'),
+        findsOneWidget,
+      );
+
+      // Acceso rápido en modo local salta directo a Descubrir
+      final previewButton = find.text('Explorar vista previa local');
+      await tester.ensureVisible(previewButton);
+      await tester.pumpAndSettle();
+      await tester.tap(previewButton);
       await tester.pumpAndSettle();
 
       expect(find.text('Fandom Match'), findsOneWidget);
@@ -19,13 +53,8 @@ void main() {
       expect(find.text('Descubrir'), findsOneWidget);
       expect(find.text('Matches'), findsOneWidget);
       expect(find.text('Perfil'), findsOneWidget);
-
       expect(find.text('Ambos Rebeldes'), findsOneWidget);
       expect(find.text('Duelo: Gryffindor vs. Slytherin'), findsOneWidget);
-      expect(
-        find.textContaining('Modo local sin --dart-define'),
-        findsOneWidget,
-      );
     },
   );
 
@@ -37,7 +66,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(const ProviderScope(child: FandomMatchApp()));
+      await tester.pumpWidget(_buildAuthenticatedApp());
       await tester.pumpAndSettle();
 
       // Pestaña Matches y apertura de Chat 1:1
@@ -69,9 +98,10 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [sampleCandidatesProvider.overrideWithValue(const [])],
-        child: const FandomMatchApp(),
+      _buildAuthenticatedApp(
+        extraOverrides: [
+          sampleCandidatesProvider.overrideWithValue(const []),
+        ],
       ),
     );
     await tester.pumpAndSettle();

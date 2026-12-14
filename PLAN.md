@@ -148,12 +148,12 @@ fandom-match/
 - [x] Crear `supabase/seed.sql` con el catálogo curado de 8 fandoms y sus atributos/opciones.
 - **Criterio de cierre:** proyecto compila sin errores, `dart analyze` limpio y SQL listo para ejecutar en Supabase.
 
-### Fase 2 — Auth y Ficha de Personaje
-- [ ] Flujo de registro e inicio de sesión con Supabase Auth + persistencia de sesión.
-- [ ] Guardas de navegación en `go_router` (no autenticado → Auth; sin ficha → Onboarding; completo → Home).
-- [ ] Onboarding paso a paso: datos básicos + modo (*Citas / Amistad / Ambos*) + selección de 1–5 fandoms + configuración de 1–2 atributos por fandom + subida de avatar a Supabase Storage.
-- [ ] Vista previa en vivo de la **ficha de personaje** con *badges* visuales.
-- [ ] Pantalla de visualización y edición del propio perfil.
+### Fase 2 — Auth y Ficha de Personaje (Completada ✅)
+- [x] Flujo de registro e inicio de sesión con Supabase Auth + persistencia de sesión.
+- [x] Guardas de navegación en `go_router` (no autenticado → Auth; sin ficha → Onboarding; completo → Home).
+- [x] Onboarding paso a paso: datos básicos + modo (*Citas / Amistad / Ambos*) + selección de 1–5 fandoms + configuración de 1–2 atributos por fandom + subida de avatar a Supabase Storage.
+- [x] Vista previa en vivo de la **ficha de personaje** con *badges* visuales.
+- [x] Pantalla de visualización y edición del propio perfil.
 - **Criterio de cierre:** un usuario nuevo puede registrarse, crear su ficha de personaje y verla persistida en Supabase.
 
 ### Fase 3 — Swipe, Filtros y Afinidad
