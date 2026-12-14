@@ -10,12 +10,14 @@ Este documento define las reglas, roles y flujo de trabajo para todos los agente
 | --- | --- | --- | --- |
 | **Tech Lead / Owner** | Usuario | Humano | Aprueba planes antes de implementar, resuelve decisiones de producto/arquitectura y ejecuta **todos** los `git commit`, `git merge` y `git push`. |
 | **Orquestador** | Hilo principal | Hilo activo | Desglosa fases en subtareas sin solapamiento, propone planes al usuario, delega en `worktree` cuando hay paralelismo, coordina revisión cruzada, integra cambios, ejecuta validaciones y actualiza `PLAN.md`. |
-| **Implementador / Revisor A** | Subagente Gemini | `antigravity` · `gemini-4-neon` (`thought_level: medium`) | Implementa tareas asignadas o revisa entregas hechas por Claude. |
-| **Implementador / Revisor B** | Subagente Claude | `claudeAgent` · `claude-opus-5-5` (`effort: medium`) | Implementa tareas asignadas o revisa entregas hechas por Gemini. |
+| **Implementador A (Gemini)** | Subagente Gemini | `antigravity` · `gemini-4-neon` (`thought_level: medium`) | Implementa las subtareas asignadas a la familia Gemini. |
+| **Implementador B (Claude)** | Subagente Claude | `claudeAgent` · `claude-opus-5-5` (`effort: medium`) | Implementa las subtareas asignadas a la familia Claude. |
+| **Revisor A (Gemini)** | Subagente Gemini | `antigravity` · `gemini-4-hydrogen` (`thought_level: high`) | Revisa en modo solo lectura las entregas implementadas por Claude. |
+| **Revisor B (Claude)** | Subagente Claude | `claudeAgent` · `claude-sonnet-5-5` (`effort: medium`) | Revisa en modo solo lectura las entregas implementadas por Gemini. |
 
 ### Regla de revisión cruzada obligatoria
-- Si **implementa Gemini 4 Neon (medium)** → **revisa Claude Opus 5.5 (medium)**.
-- Si **implementa Claude Opus 5.5 (medium)** → **revisa Gemini 4 Neon (medium)**.
+- Si **implementa Gemini 4 Neon (`thought_level: medium`)** → **revisa Claude Sonnet 5.5 (`effort: medium`)**.
+- Si **implementa Claude Opus 5.5 (`effort: medium`)** → **revisa Gemini 4 Hydrogen (`thought_level: high`)**.
 
 ---
 
