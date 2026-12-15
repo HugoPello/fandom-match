@@ -100,7 +100,9 @@ void main() {
     await tester.pumpWidget(
       _buildAuthenticatedApp(
         extraOverrides: [
-          sampleCandidatesProvider.overrideWithValue(const []),
+          discoveryRepositoryProvider.overrideWithValue(
+            LocalDiscoveryRepository(candidates: const []),
+          ),
         ],
       ),
     );

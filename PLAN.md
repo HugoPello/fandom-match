@@ -156,12 +156,12 @@ fandom-match/
 - [x] Pantalla de visualización y edición del propio perfil.
 - **Criterio de cierre:** un usuario nuevo puede registrarse, crear su ficha de personaje y verla persistida en Supabase.
 
-### Fase 3 — Swipe, Filtros y Afinidad
-- [ ] Feed de perfiles candidatos excluyendo ya swipeados y el propio perfil.
-- [ ] Filtros por fandom(s) y modo (*Citas / Amistad / Ambos*).
-- [ ] Motor de afinidad y choques (`AffinityEngine`) con tests unitarios.
-- [ ] Stack de tarjetas deslizables (gestos + botones Like / Pass / Super) con etiquetas de afinidad/duelo y detalle expandible de la ficha.
-- [ ] Pantalla/modal de *"¡Match!"* al producirse coincidencia mutua, con acceso directo al chat.
+### Fase 3 — Swipe, Filtros y Afinidad (Completada ✅)
+- [x] Feed de perfiles candidatos excluyendo ya swipeados y el propio perfil.
+- [x] Filtros por fandom(s) y modo (*Citas / Amistad / Ambos*).
+- [x] Motor de afinidad y choques (`AffinityEngine`) con tests unitarios.
+- [x] Stack de tarjetas deslizables (gestos + botones Like / Pass / Super) con etiquetas de afinidad/duelo y detalle expandible de la ficha.
+- [x] Pantalla/modal de *"¡Match!"* al producirse coincidencia mutua, con acceso directo al chat.
 - **Criterio de cierre:** flujo completo de filtrado, swipe, cálculo de afinidad/choques y creación real de matches.
 
 ### Fase 4 — Chat Realtime y Rompehielos
