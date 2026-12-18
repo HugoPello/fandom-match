@@ -164,10 +164,10 @@ fandom-match/
 - [x] Pantalla/modal de *"¡Match!"* al producirse coincidencia mutua, con acceso directo al chat.
 - **Criterio de cierre:** flujo completo de filtrado, swipe, cálculo de afinidad/choques y creación real de matches.
 
-### Fase 4 — Chat Realtime y Rompehielos
-- [ ] Pantalla de lista de matches con último mensaje, ordenados por actividad reciente.
-- [ ] Chat 1:1 en tiempo real usando Supabase Realtime (`messages`).
-- [ ] Barra de **rompehielos automáticos** contextualizados según fandoms compartidos/opuestos cuando el chat está recién iniciado.
+### Fase 4 — Chat Realtime y Rompehielos (Completada ✅)
+- [x] Pantalla de lista de matches con último mensaje, ordenados por actividad reciente.
+- [x] Chat 1:1 en tiempo real usando Supabase Realtime (`messages`).
+- [x] Barra de **rompehielos automáticos** contextualizados según fandoms compartidos/opuestos cuando el chat está recién iniciado.
 - **Criterio de cierre:** dos usuarios con match pueden chatear en tiempo real y enviar sugerencias de rompehielos.
 
 ### Fase 5 — Perfiles Demo, Pulido y Despliegue

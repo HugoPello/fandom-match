@@ -1,6 +1,7 @@
 import 'package:fandom_match/app.dart';
 import 'package:fandom_match/core/router/onboarding_gate_provider.dart';
 import 'package:fandom_match/features/auth/data/auth_repository.dart';
+import 'package:fandom_match/features/chat/presentation/chat_screen.dart';
 import 'package:fandom_match/features/discovery/data/discovery_repository.dart';
 import 'package:fandom_match/features/discovery/data/local_candidates_data.dart';
 import 'package:fandom_match/features/discovery/domain/affinity_tag.dart';
@@ -147,7 +148,12 @@ void main() {
       await tester.tap(find.byKey(const Key('match-go-chat-button')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Chat · $expectedMatchId'), findsOneWidget);
+      expect(
+        tester.widget<ChatScreen>(find.byType(ChatScreen)).matchId,
+        expectedMatchId,
+      );
+      expect(find.text('Luna'), findsOneWidget);
+      expect(find.text('Rompehielos'), findsOneWidget);
     },
   );
 

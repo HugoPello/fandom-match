@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../auth/data/auth_repository.dart';
+import '../../chat/data/chat_repository.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../profile/domain/fandom_summary.dart';
 import '../../profile/domain/intent_mode.dart';
@@ -127,10 +128,13 @@ class RepositoryDiscoveryDeckGateway implements DiscoveryDeckGateway {
   RepositoryDiscoveryDeckGateway({
     required this.repository,
     required this.readViewerProfile,
+    this.onLocalMatchCreated,
   });
 
   final DiscoveryRepository repository;
   final CharacterProfileSummary Function() readViewerProfile;
+  final void Function(String matchId, CandidateProfile candidate)?
+  onLocalMatchCreated;
 
   @override
   Future<List<CandidateProfile>> loadCandidates(DeckFilterState filter) {
@@ -150,6 +154,8 @@ class RepositoryDiscoveryDeckGateway implements DiscoveryDeckGateway {
       return null;
     }
 
+    onLocalMatchCreated?.call(outcome.matchId!, outcome.candidate);
+
     final viewer = readViewerProfile();
     return DeckMatchEvent(
       matchId: outcome.matchId!,
@@ -168,12 +174,19 @@ class RepositoryDiscoveryDeckGateway implements DiscoveryDeckGateway {
 /// Gateway activo del mazo conectado a `discoveryRepositoryProvider`.
 final discoveryDeckGatewayProvider = Provider<DiscoveryDeckGateway>((ref) {
   final repository = ref.watch(discoveryRepositoryProvider);
+  final chatRepository = ref.watch(chatRepositoryProvider);
   return RepositoryDiscoveryDeckGateway(
     repository: repository,
     readViewerProfile: () {
       final loaded = ref.read(currentProfileProvider).asData?.value;
       return loaded ?? ref.read(currentCharacterProfileProvider);
     },
+    onLocalMatchCreated: chatRepository is LocalChatRepository
+        ? (matchId, candidate) => chatRepository.registerLocalMatch(
+            matchId: matchId,
+            candidate: candidate,
+          )
+        : null,
   );
 });
 
